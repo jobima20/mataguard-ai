@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-10">
+        <!-- Hero Section -->
+        <div class="card border-0 shadow-sm netflix-card mb-4">
+            <div class="card-body text-center p-5">
+                <h1 class="display-5 fw-bold text-primary mb-3">
+                    Protect Your Health
+                </h1>
+                <p class="lead text-muted mb-4">
+                    AI-powered health assessment for expecting mothers in India
+                </p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="feature-card p-4">
+                            <div class="fs-1 mb-2">🤖</div>
+                            <h5 class="mb-0">AI Analysis</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card p-4">
+                            <div class="fs-1 mb-2">📱</div>
+                            <h5 class="mb-0">Mobile Friendly</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card p-4">
+                            <div class="fs-1 mb-2">🔒</div>
+                            <h5 class="mb-0">Private & Secure</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{{ url_for('assessment') }}" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-sm cta-button">
+                    Start Health Assessment
+                </a>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="card border-0 shadow-sm netflix-card">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4">How It Works</h2>
+                
+                <div class="row g-4">
+                    <div class="col-md-4 text-center">
+                        <div class="step-circle mb-3">1</div>
+                        <h5>Answer Questions</h5>
+                        <p class="text-muted">Simple health questions</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="step-circle mb-3">2</div>
+                        <h5>AI Analysis</h5>
+                        <p class="text-muted">Get instant results</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="step-circle mb-3">3</div>
+                        <h5>Take Action</h5>
+                        <p class="text-muted">Get recommendations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

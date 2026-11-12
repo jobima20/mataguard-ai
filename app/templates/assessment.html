@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card border-0 shadow-lg netflix-card">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h2 class="mb-0">Health Assessment</h2>
+                
+                <!-- Progress Bar -->
+                <div class="progress mt-3" style="height: 8px;">
+                    <div id="progressBar" class="progress-bar bg-light" style="width: 33%"></div>
+                </div>
+                <small class="text-light mt-1">
+                    Step <span id="stepNumber">1</span> of 3
+                </small>
+            </div>
+            
+            <div class="card-body p-4">
+                <form id="assessmentForm">
+                    <!-- Step 1: Personal Information -->
+                    <div id="step1" class="assessment-step">
+                        <h4 class="mb-4 text-primary">Personal Information</h4>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Age (years)</label>
+                                <input type="number" id="age" name="Age" class="form-control form-control-lg" 
+                                       min="15" max="50" required>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">State</label>
+                                <select id="state" name="State" class="form-select form-select-lg" required>
+                                    <option value="">Select your state</option>
+                                    {% for state in states %}
+                                    <option value="{{ state }}">{{ state }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Health Measurements -->
+                    <div id="step2" class="assessment-step d-none">
+                        <h4 class="mb-4 text-primary">Health Measurements</h4>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Blood Pressure - Upper (Systolic)</label>
+                                <div class="input-group">
+                                    <input type="number" id="systolic" name="SystolicBP" class="form-control form-control-lg" 
+                                           min="80" max="200" required>
+                                    <span class="input-group-text">mmHg</span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Blood Pressure - Lower (Diastolic)</label>
+                                <div class="input-group">
+                                    <input type="number" id="diastolic" name="DiastolicBP" class="form-control form-control-lg" 
+                                           min="50" max="120" required>
+                                    <span class="input-group-text">mmHg</span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Blood Sugar Level</label>
+                                <div class="input-group">
+                                    <input type="number" id="bloodSugar" name="BS" class="form-control form-control-lg" 
+                                           min="3" max="25" step="0.1" required>
+                                    <span class="input-group-text">mmol/L</span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Heart Rate</label>
+                                <div class="input-group">
+                                    <input type="number" id="heartRate" name="HeartRate" class="form-control form-control-lg" 
+                                           min="50" max="150" required>
+                                    <span class="input-group-text">BPM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Additional Information -->
+                    <div id="step3" class="assessment-step d-none">
+                        <h4 class="mb-4 text-primary">Additional Information</h4>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Body Temperature</label>
+                                <div class="input-group">
+                                    <input type="number" id="temperature" name="BodyTemp" class="form-control form-control-lg" 
+                                           min="34" max="43" step="0.1" required>
+                                    <span class="input-group-text">°C</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info mt-4">
+                            <h6>Ready for Assessment</h6>
+                            <p class="mb-0 small">Click 'Get Results' to analyze your health data using AI</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="card-footer text-center py-3">
+                <button id="nextBtn" type="button" class="btn btn-primary btn-lg px-5 me-3" onclick="nextStep()">
+                    Next →
+                </button>
+                
+                <button id="submitBtn" type="button" class="btn btn-success btn-lg px-5 d-none" onclick="submitAssessment()">
+                    Get Results 🔍
+                </button>
+                
+                <button id="prevBtn" type="button" class="btn btn-outline-secondary btn-lg px-5 d-none" onclick="prevStep()">
+                    ← Back
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center py-5">
+                <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;"></div>
+                <h5>Analyzing your health data...</h5>
+                <p class="text-muted mb-0">This will take just a moment</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Assessment form logic
+let currentStep = 1;
+const totalSteps = 3;
+
+// Voice recognition setup
+let recognition = null;
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.lang = 'en-IN';
+}
+
+function startVoice(fieldId) {
+    if (!recognition) {
+        alert('Voice input not supported in this browser');
+        return;
+    }
+    
+    recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        const numericValue = parseFloat(transcript.match(/\d+\.?\d*/));
+        if (numericValue) {
+            document.getElementById(fieldId).value = numericValue;
+        } else {
+            document.getElementById(fieldId).value = transcript;
+        }
+    };
+    
+    recognition.onerror = function(event) {
+        console.error('Voice recognition error:', event.error);
+    };
+    
+    recognition.start();
+}
+
+function nextStep() {
+    // Validate current step before proceeding
+    const currentStepElement = document.getElementById('step' + currentStep);
+    const inputs = currentStepElement.querySelectorAll('input[required], select[required]');
+    
+    let isValid = true;
+    inputs.forEach(input => {
+        if (!input.value.trim()) {
+            input.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            input.classList.remove('is-invalid');
+        }
+    });
+    
+    if (!isValid) {
+        alert('Please fill in all required fields');
+        return;
+    }
+    
+    if (currentStep < totalSteps) {
+        // Hide current step
+        document.getElementById('step' + currentStep).classList.add('d-none');
+        
+        // Show next step
+        currentStep++;
+        document.getElementById('step' + currentStep).classList.remove('d-none');
+        updateProgress();
+        
+        if (currentStep === totalSteps) {
+            document.getElementById('nextBtn').classList.add('d-none');
+            document.getElementById('submitBtn').classList.remove('d-none');
+        }
+        
+        if (currentStep > 1) {
+            document.getElementById('prevBtn').classList.remove('d-none');
+        }
+    }
+}
+
+function updateProgress() {
+    const progress = (currentStep / totalSteps) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+    document.getElementById('stepNumber').textContent = currentStep;
+}
+
+function prevStep() {
+    if (currentStep > 1) {
+        // Hide current step
+        document.getElementById('step' + currentStep).classList.add('d-none');
+        
+        // Show previous step
+        currentStep--;
+        document.getElementById('step' + currentStep).classList.remove('d-none');
+        updateProgress();
+        
+        if (currentStep === 1) {
+            document.getElementById('prevBtn').classList.add('d-none');
+        }
+        
+        if (currentStep < totalSteps) {
+            document.getElementById('nextBtn').classList.remove('d-none');
+            document.getElementById('submitBtn').classList.add('d-none');
+        }
+    }
+}
+
+async function submitAssessment() {
+    const form = document.getElementById('assessmentForm');
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+    
+    // Convert to appropriate data types
+    data.Age = parseInt(data.Age);
+    data.SystolicBP = parseInt(data.SystolicBP);
+    data.DiastolicBP = parseInt(data.DiastolicBP);
+    data.BS = parseFloat(data.BS);
+    
+    // Convert Celsius to Fahrenheit for backend (which expects Fahrenheit)
+    const celsius = parseFloat(data.BodyTemp);
+    data.BodyTemp = (celsius * 9/5) + 32; // C to F conversion
+    
+    data.HeartRate = parseInt(data.HeartRate);
+    
+    console.log('Submitting assessment:', data);
+    
+    // Show loading modal
+    const loadingModal = new bootstrap.Modal(document.getElementById('loadingModal'));
+    loadingModal.show();
+    
+    try {
+        // Check if online
+        if (!navigator.onLine) {
+            // Save to localStorage for offline
+            localStorage.setItem('pendingAssessment', JSON.stringify(data));
+            localStorage.setItem('assessmentTimestamp', new Date().toISOString());
+            
+            loadingModal.hide();
+            alert('You are offline. Assessment saved and will be processed when you reconnect.');
+            return;
+        }
+        
+        const response = await fetch('/api/predict', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const result = await response.json();
+        
+        // Save to localStorage as backup
+        localStorage.setItem('latestResult', JSON.stringify(result));
+        
+        loadingModal.hide();
+        
+        // Redirect to results page
+        window.location.href = '/results';
+        
+    } catch (error) {
+        console.error('Assessment submission error:', error);
+        loadingModal.hide();
+        
+        // Save offline as fallback
+        localStorage.setItem('pendingAssessment', JSON.stringify(data));
+        alert('Unable to process assessment online. Data saved locally. Please try again when connected.');
+    }
+}
+
+// Initialize form
+document.addEventListener('DOMContentLoaded', function() {
+    updateProgress();
+});
+</script>
+{% endblock %}

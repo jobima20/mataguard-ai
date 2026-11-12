@@ -1,0 +1,563 @@
+{% extends "base.html" %}
+
+{% block title %}Health Resources - MataGuard AI{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <!-- Page Header -->
+        <div class="card border-0 shadow-lg netflix-card mb-4">
+            <div class="card-body text-center py-5">
+                <h1 class="display-6 fw-bold text-primary mb-3">
+                    <span data-lang-en>🏥 Health Resources</span>
+                    <span class="d-none" data-lang-hi>🏥 स्वास्थ्य संसाधन</span>
+                </h1>
+                <p class="lead" data-lang-en>
+                    Essential information for maternal health and pregnancy care
+                </p>
+                <p class="lead d-none" data-lang-hi>
+                    मातृ स्वास्थ्य और गर्भावस्था देखभाल के लिए आवश्यक जानकारी
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Search and Filter -->
+    <div class="col-12 mb-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input type="text" id="searchResources" class="form-control" 
+                                   placeholder="Search health topics..." data-lang-en>
+                            <input type="text" id="searchResourcesHi" class="form-control d-none" 
+                                   placeholder="स्वास्थ्य विषय खोजें..." data-lang-hi>
+                            <button class="btn btn-outline-primary" onclick="searchResources()">
+                                🔍
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <select id="categoryFilter" class="form-select" onchange="filterByCategory()">
+                            <option value="" data-lang-en>All Categories</option>
+                            <option value="" class="d-none" data-lang-hi>सभी श्रेणियां</option>
+                            <option value="pregnancy">Pregnancy</option>
+                            <option value="nutrition">Nutrition</option>
+                            <option value="exercise">Exercise</option>
+                            <option value="emergency">Emergency</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Emergency Information -->
+    <div class="col-12">
+        <div class="alert alert-danger border-0 shadow-sm">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h5 class="alert-heading mb-2">
+                        <span data-lang-en>🚨 Emergency Contacts</span>
+                        <span class="d-none" data-lang-hi>🚨 आपातकालीन संपर्क</span>
+                    </h5>
+                    <p class="mb-0" data-lang-en>
+                        If you experience severe symptoms, call immediately:
+                    </p>
+                    <p class="mb-0 d-none" data-lang-hi>
+                        यदि आपको गंभीर लक्षण दिखाई दें, तो तुरंत कॉल करें:
+                    </p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <a href="tel:108" class="btn btn-light btn-lg fw-bold">
+                        📞 108
+                    </a>
+                    <small class="d-block text-muted mt-1" data-lang-en>
+                        National Ambulance
+                    </small>
+                    <small class="d-block text-muted mt-1 d-none" data-lang-hi>
+                        राष्ट्रीय एम्बुलेंस
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resource Categories -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-lg netflix-card h-100" data-category="pregnancy">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0">🤱</h4>
+                <h5 class="mb-0" data-lang-en>Pregnancy Care</h5>
+                <h5 class="mb-0 d-none" data-lang-hi>गर्भावस्था की देखभाल</h5>
+            </div>
+            <div class="card-body">
+                <div class="accordion" id="pregnancyAccordion">
+                    <div class="accordion-item border-0 mb-2">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#trimester1">
+                                <span data-lang-en>First Trimester (0-3 months)</span>
+                                <span class="d-none" data-lang-hi>पहली तिमाही (0-3 महीने)</span>
+                            </button>
+                        </h2>
+                        <div id="trimester1" class="accordion-collapse collapse" data-bs-parent="#pregnancyAccordion">
+                            <div class="accordion-body">
+                                <ul class="list-unstyled">
+                                    <li>✓ <span data-lang-en>Take folic acid supplements</span>
+                                        <span class="d-none" data-lang-hi>फोलिक एसिड सप्लीमेंट लें</span></li>
+                                    <li>✓ <span data-lang-en>Avoid alcohol and smoking</span>
+                                        <span class="d-none" data-lang-hi>शराब और धूम्रपान से बचें</span></li>
+                                    <li>✓ <span data-lang-en>Regular prenatal checkups</span>
+                                        <span class="d-none" data-lang-hi">नियमित प्रसवपूर्व जांच</span></li>
+                                    <li>✓ <span data-lang-en">Manage morning sickness</span>
+                                        <span class="d-none" data-lang-hi">सुबह की मतली का प्रबंधन</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item border-0 mb-2">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#trimester2">
+                                <span data-lang-en>Second Trimester (4-6 months)</span>
+                                <span class="d-none" data-lang-hi>दूसरी तिमाही (4-6 महीने)</span>
+                            </button>
+                        </h2>
+                        <div id="trimester2" class="accordion-collapse collapse" data-bs-parent="#pregnancyAccordion">
+                            <div class="accordion-body">
+                                <ul class="list-unstyled">
+                                    <li>✓ <span data-lang-en>Monitor blood pressure</span>
+                                        <span class="d-none" data-lang-hi">रक्तचाप की निगरानी करें</span></li>
+                                    <li>✓ <span data-lang-en">Iron supplements</span>
+                                        <span class="d-none" data-lang-hi">आयरन सप्लीमेंट</span></li>
+                                    <li>✓ <span data-lang-en">Glucose screening</span>
+                                        <span class="d-none" data-lang-hi">ग्लूकोज स्क्रीनिंग</span></li>
+                                    <li>✓ <span data-lang-en">Feel baby movements</span>
+                                        <span class="d-none" data-lang-hi">बच्चे की हरकतें महसूस करें</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item border-0">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#trimester3">
+                                <span data-lang-en>Third Trimester (7-9 months)</span>
+                                <span class="d-none" data-lang-hi>तीसरी तिमाही (7-9 महीने)</span>
+                            </button>
+                        </h2>
+                        <div id="trimester3" class="accordion-collapse collapse" data-bs-parent="#pregnancyAccordion">
+                            <div class="accordion-body">
+                                <ul class="list-unstyled">
+                                    <li>✓ <span data-lang-en>Birth plan preparation</span>
+                                        <span class="d-none" data-lang-hi">जन्म योजना तैयारी</span></li>
+                                    <li>✓ <span data-lang-en">Hospital bag packing</span>
+                                        <span class="d-none" data-lang-hi">अस्पताल बैग पैकिंग</span></li>
+                                    <li>✓ <span data-lang-en">Monitor baby movements</span>
+                                        <span class="d-none" data-lang-hi">बच्चे की हरकतों की निगरानी</span></li>
+                                    <li>✓ <span data-lang-en">Watch for labor signs</span>
+                                        <span class="d-none" data-lang-hi">प्रसव के संकेत देखें</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nutrition Information -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-lg netflix-card h-100" data-category="nutrition">
+            <div class="card-header bg-success text-white text-center py-3">
+                <h4 class="mb-0">🥗</h4>
+                <h5 class="mb-0" data-lang-en>Nutrition Guide</h5>
+                <h5 class="mb-0 d-none" data-lang-hi>पोषण गाइड</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-4">
+                    <h6 data-lang-en>Essential Nutrients</h6>
+                    <h6 class="d-none" data-lang-hi>आवश्यक पोषक तत्व</h6>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="bg-light p-2 rounded text-center">
+                                <strong data-lang-en>Iron</strong>
+                                <strong class="d-none" data-lang-hi>आयरन</strong>
+                                <br>
+                                <small class="text-muted">27mg/day</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="bg-light p-2 rounded text-center">
+                                <strong data-lang-en>Folic Acid</strong>
+                                <strong class="d-none" data-lang-hi">फोलिक एसिड</strong>
+                                <br>
+                                <small class="text-muted">600mcg/day</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="bg-light p-2 rounded text-center">
+                                <strong data-lang-en>Calcium</strong>
+                                <strong class="d-none" data-lang-hi">कैल्शियम</strong>
+                                <br>
+                                <small class="text-muted">1000mg/day</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="bg-light p-2 rounded text-center">
+                                <strong data-lang-en>Protein</strong>
+                                <strong class="d-none" data-lang-hi">प्रोटीन</strong>
+                                <br>
+                                <small class="text-muted">70g/day</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6 data-lang-en>Recommended Foods</h6>
+                    <h6 class="d-none" data-lang-hi>अनुशंसित खाद्य पदार्थ</h6>
+                    <ul class="list-unstyled">
+                        <li>🥬 <span data-lang-en>Green leafy vegetables</span>
+                            <span class="d-none" data-lang-hi>हरी पत्तेदार सब्जियां</span></li>
+                        <li>🥛 <span data-lang-en>Milk and dairy products</span>
+                            <span class="d-none" data-lang-hi">दूध और डेयरी उत्पाद</span></li>
+                        <li>🍖 <span data-lang-en>Lean meats and fish</span>
+                            <span class="d-none" data-lang-hi">दुबला मांस और मछली</span></li>
+                        <li>🍊 <span data-lang-en>Citrus fruits</span>
+                            <span class="d-none" data-lang-hi>खट्टे फल</span></li>
+                        <li>🌾 <span data-lang-en>Whole grains</span>
+                            <span class="d-none" data-lang-hi">साबुत अनाज</span></li>
+                    </ul>
+                </div>
+
+                <div class="alert alert-warning">
+                    <small>
+                        <strong data-lang-en>Avoid:</strong>
+                        <strong class="d-none" data-lang-hi">बचें:</strong>
+                        <span data-lang-en>Raw fish, high-mercury fish, alcohol, excess caffeine</span>
+                        <span class="d-none" data-lang-hi">कच्ची मछली, अधिक पारा वाली मछली, शराब, अधिक कैफीन</span>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exercise & Wellness -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-lg netflix-card h-100" data-category="exercise">
+            <div class="card-header bg-info text-white text-center py-3">
+                <h4 class="mb-0">🧘‍♀️</h4>
+                <h5 class="mb-0" data-lang-en>Exercise & Wellness</h5>
+                <h5 class="mb-0 d-none" data-lang-hi>व्यायाम और कल्याण</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-4">
+                    <h6 data-lang-en>Safe Exercises</h6>
+                    <h6 class="d-none" data-lang-hi>सुरक्षित व्यायाम</h6>
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex align-items-center">
+                            <span class="fs-4 me-3">🚶‍♀️</span>
+                            <div>
+                                <strong data-lang-en>Walking</strong>
+                                <strong class="d-none" data-lang-hi>पैदल चलना</strong>
+                                <br>
+                                <small class="text-muted" data-lang-en>30 minutes daily</small>
+                                <small class="text-muted d-none" data-lang-hi>दैनिक 30 मिनट</small>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center">
+                            <span class="fs-4 me-3">🏊‍♀️</span>
+                            <div>
+                                <strong data-lang-en>Swimming</strong>
+                                <strong class="d-none" data-lang-hi>तैराकी</strong>
+                                <br>
+                                <small class="text-muted" data-lang-en>Low impact, full body</small>
+                                <small class="text-muted d-none" data-lang-hi>कम प्रभाव, पूरा शरीर</small>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center">
+                            <span class="fs-4 me-3">🧘</span>
+                            <div>
+                                <strong data-lang-en>Prenatal Yoga</strong>
+                                <strong class="d-none" data-lang-hi>प्रसवपूर्व योग</strong>
+                                <br>
+                                <small class="text-muted" data-lang-en>Flexibility & relaxation</small>
+                                <small class="text-muted d-none" data-lang-hi>लचीलापन और विश्राम</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-light">
+                    <h6 class="alert-heading" data-lang-en>💡 Exercise Tips</h6>
+                    <h6 class="alert-heading d-none" data-lang-hi>💡 व्यायाम सुझाव</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li>• <span data-lang-en>Start slowly and gradually increase</span>
+                            <span class="d-none" data-lang-hi>धीरे-धीरे शुरू करें और बढ़ाएं</span></li>
+                        <li>• <span data-lang-en>Stay hydrated</span>
+                            <span class="d-none" data-lang-hi">हाइड्रेटेड रहें</span></li>
+                        <li>• <span data-lang-en">Stop if you feel dizzy</span>
+                            <span class="d-none" data-lang-hi">चक्कर आने पर रुकें</span></li>
+                        <li>• <span data-lang-en>Consult doctor before starting</span>
+                            <span class="d-none" data-lang-hi">शुरू करने से पहले डॉक्टर से सलाह लें</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Warning Signs -->
+    <div class="col-12">
+        <div class="card border-0 shadow-lg netflix-card" data-category="emergency">
+            <div class="card-header bg-danger text-white text-center py-3">
+                <h4 class="mb-0">⚠️</h4>
+                <h5 class="mb-0" data-lang-en>Warning Signs - Seek Immediate Help</h5>
+                <h5 class="mb-0 d-none" data-lang-hi>चेतावनी के संकेत - तुरंत सहायता लें</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <h6 class="text-danger" data-lang-en>Severe Symptoms</h6>
+                        <h6 class="text-danger d-none" data-lang-hi>गंभीर लक्षण</h6>
+                        <ul class="list-unstyled">
+                            <li>🩸 <span data-lang-en">Heavy bleeding</span>
+                                <span class="d-none" data-lang-hi">भारी रक्तस्राव</span></li>
+                            <li>🤕 <span data-lang-en">Severe headache</span>
+                                <span class="d-none" data-lang-hi">गंभीर सिरदर्द</span></li>
+                            <li>👁️ <span data-lang-en">Vision problems</span>
+                                <span class="d-none" data-lang-hi">दृष्टि संबंधी समस्याएं</span></li>
+                            <li>🤮 <span data-lang-en">Severe nausea/vomiting</span>
+                                <span class="d-none" data-lang-hi">गंभीर मतली/उल्टी</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-danger" data-lang-en>Pain & Discomfort</h6>
+                        <h6 class="text-danger d-none" data-lang-hi>दर्द और परेशानी</h6>
+                        <ul class="list-unstyled">
+                            <li>⚡ <span data-lang-en">Severe abdominal pain</span>
+                                <span class="d-none" data-lang-hi">गंभीर पेट दर्द</span></li>
+                            <li>🫁 <span data-lang-en">Difficulty breathing</span>
+                                <span class="d-none" data-lang-hi">सांस लेने में कठिनाई</span></li>
+                            <li>💓 <span data-lang-en">Chest pain</span>
+                                <span class="d-none" data-lang-hi">सीने में दर्द</span></li>
+                            <li>🦵 <span data-lang-en">Swelling in hands/face</span>
+                                <span class="d-none" data-lang-hi">हाथों/चेहरे में सूजन</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-danger" data-lang-en>Baby-Related Signs</h6>
+                        <h6 class="text-danger d-none" data-lang-hi>बच्चे से संबंधित संकेत</h6>
+                        <ul class="list-unstyled">
+                            <li>👶 <span data-lang-en">No baby movements</span>
+                                <span class="d-none" data-lang-hi">बच्चे की कोई हरकत नहीं</span></li>
+                            <li>🌊 <span data-lang-en">Water breaking early</span>
+                                <span class="d-none" data-lang-hi">जल्दी पानी का निकलना</span></li>
+                            <li>🔥 <span data-lang-en">High fever (>101°F)</span>
+                                <span class="d-none" data-lang-hi">तेज बुखार (>101°F)</span></li>
+                            <li>😵 <span data-lang-en">Fainting or dizziness</span>
+                                <span class="d-none" data-lang-hi">बेहोशी या चक्कर</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <div class="row g-2">
+                        <div class="col-md-4">
+                            <a href="tel:108" class="btn btn-danger btn-lg w-100">
+                                🚑 <span data-lang-en>Ambulance: 108</span>
+                                <span class="d-none" data-lang-hi>एम्बुलेंस: 108</span>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="tel:102" class="btn btn-outline-danger btn-lg w-100">
+                                🏥 <span data-lang-en>Health Helpline: 102</span>
+                                <span class="d-none" data-lang-hi">स्वास्थ्य हेल्पलाइन: 102</span>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-outline-primary btn-lg w-100" onclick="findNearestHospital()">
+                                📍 <span data-lang-en>Find Hospital</span>
+                                <span class="d-none" data-lang-hi>अस्पताल खोजें</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Educational Videos -->
+    <div class="col-12 mt-4">
+        <div class="card border-0 shadow-lg netflix-card">
+            <div class="card-header bg-warning text-dark text-center py-3">
+                <h4 class="mb-0">📹</h4>
+                <h5 class="mb-0" data-lang-en>Educational Videos</h5>
+                <h5 class="mb-0 d-none" data-lang-hi>शैक्षिक वीडियो</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="video-placeholder bg-light rounded d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <div class="text-center">
+                                <div class="fs-1 mb-2">▶️</div>
+                                <small data-lang-en>Prenatal Care Basics</small>
+                                <small class="d-none" data-lang-hi>प्रसवपूर्व देखभाल की मूल बातें</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="video-placeholder bg-light rounded d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <div class="text-center">
+                                <div class="fs-1 mb-2">▶️</div>
+                                <small data-lang-en>Nutrition During Pregnancy</small>
+                                <small class="d-none" data-lang-hi">गर्भावस्था के दौरान पोषण</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="video-placeholder bg-light rounded d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <div class="text-center">
+                                <div class="fs-1 mb-2">▶️</div>
+                                <small data-lang-en>Safe Exercise Tips</small>
+                                <small class="d-none" data-lang-hi">सुरक्षित व्यायाम टिप्स</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="video-placeholder bg-light rounded d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <div class="text-center">
+                                <div class="fs-1 mb-2">▶️</div>
+                                <small data-lang-en">Labor Preparation</small>
+                                <small class="d-none" data-lang-hi">प्रसव तैयारी</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <small class="text-muted" data-lang-en>
+                        Videos will be loaded when you have a stable internet connection
+                    </small>
+                    <small class="text-muted d-none" data-lang-hi>
+                        स्थिर इंटरनेट कनेक्शन होने पर वीडियो लोड होंगे
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function searchResources() {
+    const query = document.getElementById('searchResources').value.toLowerCase();
+    const cards = document.querySelectorAll('.netflix-card[data-category]');
+    
+    cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const category = card.getAttribute('data-category');
+        
+        if (text.includes(query) || category.includes(query)) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = query === '' ? 'block' : 'none';
+        }
+    });
+}
+
+function filterByCategory() {
+    const category = document.getElementById('categoryFilter').value;
+    const cards = document.querySelectorAll('.netflix-card[data-category]');
+    
+    cards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        
+        if (category === '' || cardCategory === category) {
+            card.parentElement.style.display = 'block';
+        } else {
+            card.parentElement.style.display = 'none';
+        }
+    });
+}
+
+function findNearestHospital() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            
+            // Open Google Maps with hospital search
+            const mapsUrl = `https://www.google.com/maps/search/hospital/@${lat},${lng},15z`;
+            window.open(mapsUrl, '_blank');
+        }, function(error) {
+            // Fallback: open general hospital search
+            const mapsUrl = 'https://www.google.com/maps/search/hospital+near+me';
+            window.open(mapsUrl, '_blank');
+        });
+    } else {
+        // Geolocation not supported
+        const mapsUrl = 'https://www.google.com/maps/search/hospital+near+me';
+        window.open(mapsUrl, '_blank');
+    }
+}
+
+// Video placeholder click handler
+document.addEventListener('DOMContentLoaded', function() {
+    const videoPlaceholders = document.querySelectorAll('.video-placeholder');
+    
+    videoPlaceholders.forEach(placeholder => {
+        placeholder.addEventListener('click', function() {
+            // In a real implementation, this would load YouTube or educational video
+            alert('Educational videos will be available in the next update!');
+        });
+        
+        placeholder.style.cursor = 'pointer';
+    });
+});
+</script>
+
+<style>
+.video-placeholder {
+    transition: all 0.3s ease;
+}
+
+.video-placeholder:hover {
+    background-color: #e9ecef !important;
+    transform: scale(1.05);
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--bs-primary);
+    color: white;
+}
+
+.list-group-item {
+    border: none;
+    padding: 0.75rem 0;
+}
+
+.alert-danger .btn-danger {
+    animation: pulse 2s infinite;
+}
+
+@media (max-width: 768px) {
+    .video-placeholder {
+        height: 150px !important;
+    }
+    
+    .accordion-button {
+        font-size: 0.9rem;
+    }
+    
+    .card-header h5 {
+        font-size: 1rem;
+    }
+}
+</style>
+{% endblock %}

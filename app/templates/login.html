@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block title %}Login - MataGuard AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card border-0 shadow-lg netflix-card">
+            <div class="card-header bg-primary text-white text-center py-4">
+                <h3 class="mb-0" data-lang-en="Welcome to MataGuard">Welcome to MataGuard</h3>
+                <h3 class="mb-0 d-none" data-lang-hi="MataGuard में आपका स्वागत है">MataGuard में आपका स्वागत है</h3>
+                <p class="mb-0 mt-2" data-lang-en="Your health, our priority">Your health, our priority</p>
+                <p class="mb-0 mt-2 d-none" data-lang-hi="आपका स्वास्थ्य, हमारी प्राथमिकता">आपका स्वास्थ्य, हमारी प्राथमिकता</p>
+            </div>
+            
+            <div class="card-body p-4">
+                <!-- Guest Access (Primary Option) -->
+                <div class="mb-4">
+                    <button id="guestLoginBtn" class="btn btn-success btn-lg w-100 cta-button" onclick="guestLogin()">
+                        <span data-lang-en>🚀 Start Assessment (Guest)</span>
+                        <span class="d-none" data-lang-hi>🚀 मूल्यांकन शुरू करें (अतिथि)</span>
+                    </button>
+                    <small class="text-muted d-block text-center mt-2" data-lang-en>
+                        No registration required • Completely private
+                    </small>
+                    <small class="text-muted d-block text-center mt-2 d-none" data-lang-hi>
+                        पंजीकरण की आवश्यकता नहीं • पूर्णतः निजी
+                    </small>
+                </div>
+                
+                <div class="divider text-center my-4">
+                    <span class="text-muted px-3 bg-white" data-lang-en>OR</span>
+                    <span class="text-muted px-3 bg-white d-none" data-lang-hi>अथवा</span>
+                    <hr class="mt-0">
+                </div>
+                
+                <!-- Phone Login (Future Feature) -->
+                <div class="mb-3">
+                    <label class="form-label" data-lang-en>Mobile Number (Optional)</label>
+                    <label class="form-label d-none" data-lang-hi>मोबाइल नंबर (वैकल्पिक)</label>
+                    <div class="input-group">
+                        <span class="input-group-text">+91</span>
+                        <input type="tel" id="phoneNumber" class="form-control" placeholder="9876543210" maxlength="10">
+                    </div>
+                    <small class="text-muted" data-lang-en>
+                        Save your results and get reminders
+                    </small>
+                    <small class="text-muted d-none" data-lang-hi>
+                        अपने परिणाम सहेजें और अनुस्मारक प्राप्त करें
+                    </small>
+                </div>
+                
+                <button id="phoneLoginBtn" class="btn btn-outline-primary btn-lg w-100 mb-3" onclick="phoneLogin()">
+                    <span data-lang-en>📱 Continue with Phone</span>
+                    <span class="d-none" data-lang-hi>📱 फ़ोन के साथ जारी रखें</span>
+                </button>
+                
+                <!-- Privacy Notice -->
+                <div class="alert alert-info">
+                    <small>
+                        <strong data-lang-en>Privacy First:</strong>
+                        <strong class="d-none" data-lang-hi>गोपनीयता सबसे पहले:</strong>
+                        <span data-lang-en>Your data stays on your device. We don't store personal information.</span>
+                        <span class="d-none" data-lang-hi>आपका डेटा आपके डिवाइस पर रहता है। हम व्यक्तिगत जानकारी संग्रहीत नहीं करते।</span>
+                    </small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Features -->
+        <div class="row g-2 mt-4">
+            <div class="col-4 text-center">
+                <div class="feature-highlight p-2">
+                    <div class="fs-2 mb-1">🎤</div>
+                    <small data-lang-en>Voice Input</small>
+                    <small class="d-none" data-lang-hi>आवाज़ इनपुट</small>
+                </div>
+            </div>
+            <div class="col-4 text-center">
+                <div class="feature-highlight p-2">
+                    <div class="fs-2 mb-1">📱</div>
+                    <small data-lang-en>Works Offline</small>
+                    <small class="d-none" data-lang-hi>ऑफ़लाइन काम करता है</small>
+                </div>
+            </div>
+            <div class="col-4 text-center">
+                <div class="feature-highlight p-2">
+                    <div class="fs-2 mb-1">🔒</div>
+                    <small data-lang-en>100% Private</small>
+                    <small class="d-none" data-lang-hi>100% निजी</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- OTP Modal (Future Feature) -->
+<div class="modal fade" id="otpModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-lang-en>Enter OTP</h5>
+                <h5 class="modal-title d-none" data-lang-hi>OTP दर्ज करें</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p data-lang-en>We've sent a 6-digit code to your phone</p>
+                <p class="d-none" data-lang-hi>हमने आपके फ़ोन पर 6-अंकीय कोड भेजा है</p>
+                <input type="text" class="form-control form-control-lg text-center" 
+                       id="otpInput" placeholder="123456" maxlength="6">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary w-100" onclick="verifyOTP()">
+                    <span data-lang-en>Verify & Continue</span>
+                    <span class="d-none" data-lang-hi>सत्यापित करें और जारी रखें</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function guestLogin() {
+    const btn = document.getElementById('guestLoginBtn');
+    const originalText = btn.innerHTML;
+    
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Starting...';
+    btn.disabled = true;
+    
+    try {
+        const response = await fetch('/api/guest-login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+        
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+            window.location.href = '/assessment';
+        } else {
+            throw new Error(result.message || 'Login failed');
+        }
+    } catch (error) {
+        console.error('Guest login error:', error);
+        alert('Unable to start guest session. Please try again.');
+        
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }
+}
+
+function phoneLogin() {
+    const phoneNumber = document.getElementById('phoneNumber').value;
+    
+    if (!phoneNumber || phoneNumber.length !== 10) {
+        alert('Please enter a valid 10-digit mobile number');
+        return;
+    }
+    
+    // Simulate OTP sending (future implementation)
+    const otpModal = new bootstrap.Modal(document.getElementById('otpModal'));
+    otpModal.show();
+    
+    // For now, just proceed to guest login after showing modal
+    setTimeout(() => {
+        otpModal.hide();
+        guestLogin();
+    }, 2000);
+}
+
+function verifyOTP() {
+    const otp = document.getElementById('otpInput').value;
+    
+    if (!otp || otp.length !== 6) {
+        alert('Please enter the 6-digit OTP');
+        return;
+    }
+    
+    // Simulate OTP verification (future implementation)
+    console.log('OTP verification:', otp);
+    
+    // For now, proceed to assessment
+    window.location.href = '/assessment';
+}
+
+// Auto-focus phone number input
+document.addEventListener('DOMContentLoaded', function() {
+    const phoneInput = document.getElementById('phoneNumber');
+    
+    // Format phone number as user types
+    phoneInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 10) value = value.substring(0, 10);
+        e.target.value = value;
+    });
+    
+    // Enable phone login button only when number is complete
+    phoneInput.addEventListener('input', function() {
+        const phoneBtn = document.getElementById('phoneLoginBtn');
+        if (phoneInput.value.length === 10) {
+            phoneBtn.disabled = false;
+            phoneBtn.classList.remove('btn-outline-primary');
+            phoneBtn.classList.add('btn-primary');
+        } else {
+            phoneBtn.disabled = true;
+            phoneBtn.classList.add('btn-outline-primary');
+            phoneBtn.classList.remove('btn-primary');
+        }
+    });
+});
+</script>
+
+<style>
+.feature-highlight {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+}
+
+.feature-highlight:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.divider hr {
+    margin: 0;
+    border-color: #dee2e6;
+}
+
+.dark-theme .feature-highlight {
+    background: rgba(51, 65, 85, 0.8);
+    border-color: rgba(71, 85, 105, 0.3);
+}
+
+.dark-theme .feature-highlight:hover {
+    background: rgba(51, 65, 85, 1);
+}
+
+#phoneLoginBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+</style>
+{% endblock %}
